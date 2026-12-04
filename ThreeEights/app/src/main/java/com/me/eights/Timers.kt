@@ -64,7 +64,7 @@ object Timers {
     fun refresh(c: Context) {
         val now = System.currentTimeMillis()
         sync(c, now)
-        schedule(c, now)
+        try { schedule(c, now) } catch (e: Exception) { }
         updateWidgets(c, now)
     }
 
